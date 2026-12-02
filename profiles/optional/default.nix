@@ -6,7 +6,7 @@
     
     # Maker
     freeCad = pkgs.freecad;
-    orcaSlicer = pkgs.orcaSlicer;
+    orcaSlicer = pkgs.orca-slicer;
     
     # Files
     impression = pkgs.impression;

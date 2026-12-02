@@ -83,4 +83,22 @@
   services.openssh = {
     enable = true;
   };
+
+  # ========== OPTIMIZATION ========== #
+
+  # Auto garbage collect 
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+    persistent = true;
+    randomizedDelaySec = "45min";
+  };
+
+  # Optimzes the store by hard linking equivalent files automatically
+  nix.settings.auto-optimise-store = true;
+
+  # Frees Memory durring builds when low on space
+  nix.settings.min-free = 5 * 1024 * 1024 * 1024;
+  nix.settings.max-free = 20 * 1024 * 1024 * 1024;
 }

@@ -25,8 +25,22 @@
   # inherited all
 
   # ========== HARDWARE ========== #
-  # inherited sound
-  # inherited yubikey
+
+  # sound
+  services.pulseaudio.enable = false;
+
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    audio.enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    wireplumber.enable = true;
+  };
+
+  # adds support for yubikey
+  services.udev.packages = [pkgs.libfido2];
 
   # enables opengl
   hardware.graphics.enable = true;
@@ -82,5 +96,8 @@
   # inherited all
 
   # ========== NETWORK ========== #
+  # inherited all
+
+  # ========== OPTIMIZATIONS ========== #
   # inherited all
 }

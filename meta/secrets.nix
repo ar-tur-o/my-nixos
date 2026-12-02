@@ -16,7 +16,7 @@ in {
   immich.owners = {inherit (hosts) optiplex;};
   playit.owners = {inherit (hosts) optiplex;};
   tailscale.owners = {inherit (hosts) optiplex arts-pc;};
-  server-rsync.owners = {inherit (hosts) arts-pc;};
+  #server-rsync.owners = {inherit (hosts) arts-pc;};
   slsk.owners = {inherit (hosts) optiplex;};
   kavita.owners = {inherit (hosts) optiplex;};
 }
