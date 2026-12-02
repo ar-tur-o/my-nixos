@@ -27,23 +27,7 @@
   boot.loader.efi.canTouchEfiVariables = lib.mkDefault true;
 
   # ========== HARDWARE ========== #
-
-  # sound
-  services.pulseaudio.enable = false;
-
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    audio.enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    jack.enable = true;
-    wireplumber.enable = true;
-  };
-
-  # adds support for yubikey
-  services.udev.packages = [pkgs.libfido2];
+  # No extra hardware support is needed by default
 
   # ========== LOCALE & TIME ========== #
 
